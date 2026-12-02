@@ -12,13 +12,14 @@ import net.sci.array.color.RGB16;
 import net.sci.array.color.RGB16Array;
 import net.sci.array.color.RGB8;
 import net.sci.array.color.RGB8Array;
+import net.sci.image.DisplaySettings;
 
 /**
  * A renderer for RGB images, that manages both 8-bits and 16-bits color images.
  */
 public class RGBArrayRenderer implements ImageDataRenderer
 {
-    double[] displayRange = new double[] {0, Short.MAX_VALUE};
+//    double[] displayRange = new double[] {0, Short.MAX_VALUE};
     
     /**
      * Default empty constructor.
@@ -33,12 +34,12 @@ public class RGBArrayRenderer implements ImageDataRenderer
         {
             throw new RuntimeException("display range must be an array with two values");
         }
-        this.displayRange = displayRange;
+//        this.displayRange = displayRange;
         return this;
     }
     
     @Override
-    public BufferedImage render(Array<?> array)
+    public BufferedImage render(Array<?> array, DisplaySettings displaySettings)
     {
         // Check if the array contains RGB8 data
         if (array.elementClass() == RGB8.class)
@@ -49,7 +50,7 @@ public class RGBArrayRenderer implements ImageDataRenderer
         // convert RBG16 image to AWT image, using display range
         if (array.elementClass() == RGB16.class)
         {
-            return createAwtImageRGB16(RGB16Array.wrap(array), this.displayRange);
+            return createAwtImageRGB16(RGB16Array.wrap(array), displaySettings.getDisplayRange());
         }
         
         throw new RuntimeException("Could not process color image with array of class " + array.getClass().getName());
@@ -140,7 +141,7 @@ public class RGBArrayRenderer implements ImageDataRenderer
     public RGBArrayRenderer duplicate()
     {
         RGBArrayRenderer dup = new RGBArrayRenderer();
-        dup.setDisplayRange(displayRange);
+//        dup.setDisplayRange(displayRange);
         return dup;
     }
 }

@@ -2,17 +2,21 @@ package imago.image.render;
 
 
 import java.awt.image.BufferedImage;
+import java.awt.image.IndexColorModel;
 import java.awt.image.WritableRaster;
 
 import imago.image.ImageDataRenderer;
 import net.sci.array.Array;
-import net.sci.array.color.ColorMaps;
-import net.sci.array.color.RGB8;
 import net.sci.array.numeric.Int;
 import net.sci.array.numeric.IntArray;
 import net.sci.array.numeric.IntArray2D;
 import net.sci.array.numeric.ScalarArray2D;
+import net.sci.image.DisplaySettings;
 
+/**
+ * Renders an array of integers by using the background color for value 0, and
+ * making the color map cyclic over label values.
+ */
 public class LabelMapImageRenderer extends IndexedColorMapImageRenderer
 {
     /**
@@ -20,24 +24,10 @@ public class LabelMapImageRenderer extends IndexedColorMapImageRenderer
      */
     public LabelMapImageRenderer()
     {
-        this.colorMap = ColorMaps.GLASBEY_DARK.createColorMap(255); 
-        this.backgroundColor = RGB8.WHITE;
-        updateColorModel();
     }
     
-    /**
-     * Creates the 256-colors color model based on current colormap and
-     * background color.
-     * 
-     * @return the corresponding IndexColorModel, with 256 colors max.
-     */
-    public void updateColorModel()
-    {
-        this.colorModel = ImageDataRenderer.createIndexColorModel(colorMap, backgroundColor);
-    }
-
     @Override
-    public BufferedImage render(Array<?> array)
+    public BufferedImage render(Array<?> array, DisplaySettings displaySettings)
     {
         if (!array.elementInstanceOf(Int.class))
         {
@@ -46,12 +36,17 @@ public class LabelMapImageRenderer extends IndexedColorMapImageRenderer
         @SuppressWarnings({ "unchecked", "rawtypes" })
         IntArray2D<?> intArray = IntArray2D.wrap(IntArray.wrap((Array<? extends Int>) array));
 
+        // retrieve image size
         int sizeX = array.size(0);
         int sizeY = array.size(1);
         
+        // create the color model
+        IndexColorModel colorModel = ImageDataRenderer.createIndexColorModel(
+                displaySettings.getColorMap(), displaySettings.getBackgroundColor());
+        
         // Create the AWT image
         int type = java.awt.image.BufferedImage.TYPE_BYTE_INDEXED ;
-        BufferedImage bufImg = new BufferedImage(sizeX, sizeY, type, this.colorModel);
+        BufferedImage bufImg = new BufferedImage(sizeX, sizeY, type, colorModel);
         
         // Populate the raster
         WritableRaster raster = bufImg.getRaster();
@@ -74,10 +69,7 @@ public class LabelMapImageRenderer extends IndexedColorMapImageRenderer
     @Override
     public LabelMapImageRenderer duplicate()
     {
-        LabelMapImageRenderer dup = new LabelMapImageRenderer();
-        dup.setColorMap(this.colorMap);
-        dup.setBackgroundColor(this.backgroundColor);
-        return dup;
+        return new LabelMapImageRenderer();
     }
 
     @Override

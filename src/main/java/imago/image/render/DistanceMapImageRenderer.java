@@ -1,14 +1,13 @@
 package imago.image.render;
 
+import java.awt.image.IndexColorModel;
+
 import imago.image.ImageDataRenderer;
 import net.sci.array.Array;
-import net.sci.array.color.Color;
-import net.sci.array.color.ColorMap;
-import net.sci.array.color.ColorMaps;
-import net.sci.array.color.RGB8;
 import net.sci.array.numeric.Scalar;
 import net.sci.array.numeric.ScalarArray;
 import net.sci.array.numeric.ScalarArray2D;
+import net.sci.image.DisplaySettings;
 
 /**
  * An implementation of ImageDataRenderer for distance maps. Uses a mapping of
@@ -22,10 +21,6 @@ public class DistanceMapImageRenderer extends IndexedColorMapImageRenderer
      */
     public DistanceMapImageRenderer()
     {
-        // create default color model using a colored map and a white color for background
-        this.colorMap = ColorMaps.JET.createColorMap(255);
-        this.backgroundColor = RGB8.WHITE;
-        updateColorModel();
     }
     
 
@@ -33,49 +28,28 @@ public class DistanceMapImageRenderer extends IndexedColorMapImageRenderer
     @Override
     public ScalarArray2D<?> computeRenderableArray(Array<?> array)
     {
-        // Check if the array contains UInt8 or UInt16 data
-        Class<?> dataClass = array.elementClass();
-        if (!Scalar.class.isAssignableFrom(dataClass))
+        // Check if the array contains scalar data
+        if (!array.elementInstanceOf(Scalar.class))
         {
-            throw new RuntimeException("intensity images must refer to an array of scalar elements, not " + dataClass.getName());
+            throw new RuntimeException("intensity images must refer to an array of scalar elements, not " + array.elementClass().getName());
         }
         
         // convert to ScalarArray2D either by class cast or by wrapping
         return ScalarArray2D.wrapScalar2d(ScalarArray.wrap((Array<Scalar>) array));
     }
     
-    public DistanceMapImageRenderer setColorMap(ColorMap colorMap)
-    {
-        this.colorMap = colorMap;
-        updateColorModel();
-        return this;   
-    }
-    
-    public DistanceMapImageRenderer setBackgroundColor(Color bgColor)
-    {
-        this.backgroundColor = bgColor;
-        updateColorModel();
-        return this;   
-    }
-    
     /**
-     * Creates the 256-colors color model based on current colormap and
-     * background color.
-     * 
-     * @return the corresponding IndexColorModel, with 256 colors max.
+     * Creates the 256-colors color model based on current colormap. Can be
+     * overridden to provide a more specific behavior.
      */
-    public void updateColorModel()
+    public IndexColorModel computeColorModel(DisplaySettings displaySettings)
     {
-        this.colorModel = ImageDataRenderer.createIndexColorModel(colorMap, backgroundColor);
+        return ImageDataRenderer.createIndexColorModel(displaySettings.getColorMap(), displaySettings.getBackgroundColor());
     }
-
+    
     @Override
     public DistanceMapImageRenderer duplicate()
     {
-        DistanceMapImageRenderer dup = new DistanceMapImageRenderer();
-        dup.setDisplayRange(this.displayRange);
-        dup.setColorMap(this.colorMap);
-        dup.setBackgroundColor(this.backgroundColor);
-        return dup;
+        return new DistanceMapImageRenderer();
     }
 }

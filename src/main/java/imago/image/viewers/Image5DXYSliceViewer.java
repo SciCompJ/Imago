@@ -188,7 +188,7 @@ public class Image5DXYSliceViewer extends XYImageViewer
 
     private void recomputeAwtImage()
     {
-        this.awtImage = this.renderer.render(getCurrentDisplaySlice());
+        this.awtImage = this.renderer.render(getCurrentDisplaySlice(), this.displaySettings);
     }
 
     public void repaint()

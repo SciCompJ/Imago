@@ -5,11 +5,10 @@ package imago.image.plugins.edit;
 
 import imago.gui.FramePlugin;
 import imago.gui.ImagoFrame;
-import imago.image.ImageDataRenderer;
 import imago.image.ImageFrame;
 import imago.image.ImageHandle;
-import imago.image.render.IndexedColorMapImageRenderer;
 import net.sci.array.Array;
+import net.sci.array.numeric.Scalar;
 import net.sci.array.numeric.ScalarArray;
 import net.sci.array.numeric.Vector;
 import net.sci.array.numeric.VectorArray;
@@ -49,15 +48,15 @@ public class SetImageDisplayRangeToData implements FramePlugin
 
         // retrieve image data, converting to scalar array of necessary
         Array<?> array = handle.getImage().getData();
-        if (Vector.class.isAssignableFrom(array.elementClass()))
+        if (array.elementInstanceOf(Vector.class))
         {
             array = VectorArray.norm(VectorArray.wrap((Array<? extends Vector>) array));
         }
-        if (!(array instanceof ScalarArray))
+        if (!array.elementInstanceOf(Scalar.class))
         {
             throw new IllegalArgumentException("Requires a scalar Array");
         }
-        ScalarArray<?> scalarArray = (ScalarArray<?>) array;
+        ScalarArray<?> scalarArray = ScalarArray.wrap((Array<Scalar>) array);
 
         // Compute min and max values within the array
         double[] extent = scalarArray.finiteValueRange();
@@ -65,17 +64,6 @@ public class SetImageDisplayRangeToData implements FramePlugin
 
         // update display settings of current frame
         iFrame.getImageViewer().getDisplaySettings().setDisplayRange(extent);
-        
-        // also updates the renderer
-        ImageDataRenderer renderer = iFrame.getImageViewer().getRenderer();
-        if (renderer instanceof IndexedColorMapImageRenderer r)
-        {
-            r.setDisplayRange(extent);
-        }
-        else
-        {
-            throw new IllegalArgumentException("Unexpected value: " + renderer);
-        }
 
         // refresh display
         handle.notifyImageHandleChange(ImageHandle.Event.DISPLAY_RANGE_MASK | ImageHandle.Event.CHANGE_MASK);

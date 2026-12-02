@@ -2,8 +2,6 @@ package imago.image.render;
 
 import imago.image.ImageDataRenderer;
 import net.sci.array.Array;
-import net.sci.array.color.ColorMap;
-import net.sci.array.color.ColorMaps;
 import net.sci.array.numeric.ScalarArray2D;
 import net.sci.array.numeric.Vector;
 import net.sci.array.numeric.VectorArray;
@@ -15,25 +13,20 @@ public class VectorImageMaxNormRenderer extends IndexedColorMapImageRenderer
      */
     public VectorImageMaxNormRenderer()
     {
-        // create default color model based on grayscale colormap
-        ColorMap lut = ColorMaps.GRAY.createColorMap(256); 
-        this.colorModel = ImageDataRenderer.createIndexColorModel(lut);  
     }
 
     @Override
     public ImageDataRenderer duplicate()
     {
-        return new VectorImageMaxNormRenderer()
-                .setColorMap(this.colorMap)
-                .setDisplayRange(this.displayRange);
+        return new VectorImageMaxNormRenderer();
     }
 
     @Override
     public ScalarArray2D<?> computeRenderableArray(Array<?> array)
     {
-        if (!Vector.class.isAssignableFrom(array.elementClass()))
+        if (!array.elementInstanceOf(Vector.class))
         {
-            throw new RuntimeException("Vector images must refer to a VectorArray");
+            throw new RuntimeException("Vector images must contain Vector image data");
         }
         @SuppressWarnings({ "unchecked", "rawtypes" })
         ScalarArray2D<?> norm = ScalarArray2D.wrapScalar2d(VectorArray.maxNorm(VectorArray.wrap((Array<? extends Vector>) array)));

@@ -5,11 +5,8 @@ package imago.image.plugins.edit;
 
 import imago.gui.FramePlugin;
 import imago.gui.ImagoFrame;
-import imago.image.ImageDataRenderer;
 import imago.image.ImageFrame;
 import imago.image.ImageHandle;
-import imago.image.render.BinaryImageRenderer;
-import imago.image.render.IndexedColorMapImageRenderer;
 import net.sci.array.color.ColorMap;
 import net.sci.array.color.ColorMapFactory;
 import net.sci.image.Image;
@@ -59,15 +56,6 @@ public class ImageSetColorMapFactory implements FramePlugin
 		
         // update display settings of current frame
         iframe.getImageViewer().getDisplaySettings().setColorMap(colorMap);
-        
-        // also updates the renderer
-        ImageDataRenderer renderer = iframe.getImageViewer().getRenderer();
-        switch (renderer)
-        {
-            case BinaryImageRenderer r -> r.setColorMap(colorMap);
-            case IndexedColorMapImageRenderer r -> r.setColorMap(colorMap);
-            default -> throw new IllegalArgumentException("Unexpected value: " + renderer);
-        }
 
 		// notify changes
         handle.notifyImageHandleChange(ImageHandle.Event.LUT_MASK | ImageHandle.Event.CHANGE_MASK);

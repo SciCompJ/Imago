@@ -16,6 +16,7 @@ import imago.image.ImageTool;
 import imago.image.viewers.ImageDisplay;
 import net.sci.geom.Geometry;
 import net.sci.geom.geom2d.Geometry2D;
+import net.sci.image.DisplaySettings;
 import net.sci.image.Image;
 
 /**
@@ -42,6 +43,7 @@ public class SingleImageViewer
 		FILL
 	}
 	
+    protected DisplaySettings displaySettings;
 
 	// ===================================================================
 	// Class variables
@@ -109,7 +111,7 @@ public class SingleImageViewer
         
         // update the image to display
         this.renderer = ImageDataRenderer.createRenderer(image);
-        this.awtImage = this.renderer.render(image.getData());
+        this.awtImage = this.renderer.render(image.getData(), this.displaySettings);
 
         setupLayout();
 	}
@@ -134,7 +136,7 @@ public class SingleImageViewer
         
         // update the image to display
         this.renderer = ImageDataRenderer.createRenderer(image);
-        this.awtImage = this.renderer.render(image.getData());
+        this.awtImage = this.renderer.render(image.getData(), this.displaySettings);
     }
     
     
@@ -187,6 +189,27 @@ public class SingleImageViewer
 	// ===================================================================
 	// Setters and getters for display options
 	
+    /**
+     * Returns the display settings associated to this viewer.
+     * 
+     * @return the displaySettings
+     */
+    public DisplaySettings getDisplaySettings()
+    {
+        return displaySettings;
+    }
+    
+    /**
+     * Changes the display settings associated to this viewer.
+     * 
+     * @param displaySettings
+     *            the displaySettings to set
+     */
+    public void setDisplaySettings(DisplaySettings displaySettings)
+    {
+        this.displaySettings = displaySettings;
+    }
+    
     public double getZoom() 
     {
         return imageDisplay.getZoom();
@@ -263,7 +286,7 @@ public class SingleImageViewer
      */
     public void updateAwtImage()
     {
-        this.awtImage = this.renderer.render(image.getData());
+        this.awtImage = this.renderer.render(image.getData(), this.displaySettings);
     }
     
     public void repaint()

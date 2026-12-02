@@ -6,11 +6,9 @@ package imago.image.plugins.edit;
 import imago.gui.FramePlugin;
 import imago.gui.GenericDialog;
 import imago.gui.ImagoFrame;
-import imago.image.ImageDataRenderer;
 import imago.image.ImageFrame;
 import imago.image.ImageHandle;
 import imago.image.ImageViewer;
-import imago.image.render.IndexedColorMapImageRenderer;
 import net.sci.array.color.Color;
 import net.sci.array.color.CommonColors;
 
@@ -54,13 +52,6 @@ public class ImageSetBackgroundColor implements FramePlugin
         // update display settings of current frame
         ImageViewer viewer = ((ImageFrame) frame).getImageViewer();
         viewer.getDisplaySettings().setBackgroundColor(bgColor);
-        
-        // also updates the renderer
-        ImageDataRenderer renderer = viewer.getRenderer();
-        if (renderer instanceof IndexedColorMapImageRenderer r)
-        {
-            r.setBackgroundColor(bgColor);
-        }
         
         // notify associated viewers
 		handle.notifyImageHandleChange(ImageHandle.Event.LUT_MASK | ImageHandle.Event.CHANGE_MASK);

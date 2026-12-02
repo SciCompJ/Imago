@@ -70,7 +70,8 @@ public class SetImageTypeToLabel implements FramePlugin
         // update image renderer
         LabelMapImageRenderer renderer = (LabelMapImageRenderer) ImageDataRenderer.createRenderer(image);
         viewer.setRenderer(renderer);
-        viewer.getDisplaySettings().setBackgroundColor(renderer.getBackgroundColor());
+        viewer.setDisplaySettings(image.getDisplaySettings().duplicate());
+//        viewer.getDisplaySettings().setBackgroundColor(renderer.getBackgroundColor());
 
         // notify changes
         handle.notifyImageHandleChange(ImageHandle.Event.IMAGE_MASK | ImageHandle.Event.CHANGE_MASK);

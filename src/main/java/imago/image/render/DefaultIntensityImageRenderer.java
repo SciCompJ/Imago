@@ -19,11 +19,10 @@ public class DefaultIntensityImageRenderer extends IndexedColorMapImageRenderer
     @Override
     public ScalarArray2D<?> computeRenderableArray(Array<?> array)
     {
-        // Check if the array contains UInt8 or UInt16 data
-        Class<?> dataClass = array.elementClass();
-        if (!Scalar.class.isAssignableFrom(dataClass))
+        // Check if the array contains scalar data
+        if (!array.elementInstanceOf(Scalar.class))
         {
-            throw new RuntimeException("intensity images must refer to an array of scalar elements, not " + dataClass.getName());
+            throw new RuntimeException("intensity images must refer to an array of scalar elements, not " + array.elementClass().getName());
         }
         
         // convert to ScalarArray2D either by class cast or by wrapping
@@ -34,9 +33,6 @@ public class DefaultIntensityImageRenderer extends IndexedColorMapImageRenderer
     @Override
     public IndexedColorMapImageRenderer duplicate()
     {
-        DefaultIntensityImageRenderer dup = new DefaultIntensityImageRenderer();
-        dup.setDisplayRange(this.displayRange);
-        dup.setColorMap(this.colorMap);
-        return dup;
+        return new DefaultIntensityImageRenderer();
     }
 }

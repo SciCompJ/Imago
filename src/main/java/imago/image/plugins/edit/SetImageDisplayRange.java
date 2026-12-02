@@ -8,11 +8,9 @@ import java.util.Locale;
 import imago.gui.FramePlugin;
 import imago.gui.GenericDialog;
 import imago.gui.ImagoFrame;
-import imago.image.ImageDataRenderer;
 import imago.image.ImageFrame;
 import imago.image.ImageHandle;
 import imago.image.ImageViewer;
-import imago.image.render.IndexedColorMapImageRenderer;
 import net.sci.array.Array;
 import net.sci.array.Array3D;
 import net.sci.array.color.RGB16;
@@ -56,7 +54,6 @@ public class SetImageDisplayRange implements FramePlugin
         ImageFrame iFrame = (ImageFrame) frame;
         ImageHandle handle = iFrame.getImageHandle();
         ImageViewer viewer = iFrame.getImageViewer();
-        ImageDataRenderer renderer = viewer.getRenderer();
         
         // retrieve image data
         Image image = iFrame.getImageHandle().getImage();
@@ -95,16 +92,6 @@ public class SetImageDisplayRange implements FramePlugin
 
         // update display settings of current frame
         viewer.getDisplaySettings().setDisplayRange(extent);
-        
-        // also updates the renderer
-        if (renderer instanceof IndexedColorMapImageRenderer r)
-        {
-            r.setDisplayRange(extent);
-        }
-        else
-        {
-            throw new IllegalArgumentException("Unexpected value: " + renderer);
-        }
 
         // refresh display
         handle.notifyImageHandleChange(ImageHandle.Event.DISPLAY_RANGE_MASK | ImageHandle.Event.CHANGE_MASK);

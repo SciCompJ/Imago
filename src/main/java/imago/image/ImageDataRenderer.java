@@ -10,7 +10,6 @@ import java.awt.image.WritableRaster;
 import imago.image.render.BinaryImageRenderer;
 import imago.image.render.DefaultIntensityImageRenderer;
 import imago.image.render.DistanceMapImageRenderer;
-import imago.image.render.IndexedColorMapImageRenderer;
 import imago.image.render.LabelMapImageRenderer;
 import imago.image.render.RGBArrayRenderer;
 import imago.image.render.VectorImageChannelRenderer;
@@ -24,7 +23,9 @@ import net.sci.image.Image;
 import net.sci.image.ImageType;
 
 /**
- * Converts image data into a renderable AWT Bufferedimage.
+ * Converts image data into an instance of AWT {@code Bufferedimage} that can
+ * later be used for rendering. Requires the input array to have only two
+ * dimensions.
  */
 public interface ImageDataRenderer
 {
@@ -40,18 +41,7 @@ public interface ImageDataRenderer
     public static ImageDataRenderer createRenderer(Image image)
     {
         // create renderer according to image type
-        ImageDataRenderer renderer = createRenderer(image.getType());
-        
-        // initialize with image display settings when possible
-        if (renderer instanceof IndexedColorMapImageRenderer renderer2)
-        {
-            DisplaySettings settings = image.getDisplaySettings();
-            renderer2.setDisplayRange(settings.getDisplayRange());
-            if (settings.getColorMap() != null) renderer2.setColorMap(settings.getColorMap());
-            if (settings.getBackgroundColor() != null) renderer2.setBackgroundColor(settings.getBackgroundColor());
-        }
-        
-        return renderer;
+        return createRenderer(image.getType());
     }
     
     private static ImageDataRenderer createRenderer(ImageType type)
@@ -80,7 +70,8 @@ public interface ImageDataRenderer
     }
     
     /**
-     * Factorization of the method used by grayscale and intensity images. Also used by vector image after co
+     * Factorization of the method used by grayscale and intensity images. Also
+     * used by vector image after computation of norm.
      * 
      * @param image
      *            the image to convert
@@ -128,6 +119,11 @@ public interface ImageDataRenderer
      */
     public static IndexColorModel createIndexColorModel(ColorMap colormap)
     {
+        if (colormap == null)
+        {
+            throw new IllegalArgumentException("Requires a non-null color map as input");
+        }
+
         // Computes the color model
         byte[] red = new byte[256];
         byte[] green = new byte[256];
@@ -155,6 +151,11 @@ public interface ImageDataRenderer
      */
     public static IndexColorModel createIndexColorModel(ColorMap colormap, Color background)
     {
+        if (colormap == null)
+        {
+            throw new IllegalArgumentException("Requires a non-null color map as input");
+        }
+
         // allocate color components arrays
         byte[] red = new byte[256];
         byte[] green = new byte[256];
@@ -178,7 +179,17 @@ public interface ImageDataRenderer
         return cm;
     }
 
-    public BufferedImage render(Array<?> array);
+    /**
+     * Converts the specified array into an instance of AWT
+     * {@code BufferedImage} that can later be used for rendering. Requires the
+     * input array to have only two dimensions.
+     * 
+     * @param array
+     *            the array to convert
+     * @return an instance of {@code BufferedImage} that can be used to display
+     *         the array
+     */
+    public BufferedImage render(Array<?> array, DisplaySettings displaySettings);
     
     public abstract ImageDataRenderer duplicate();
 }
