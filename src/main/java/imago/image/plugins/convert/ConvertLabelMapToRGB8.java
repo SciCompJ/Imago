@@ -68,7 +68,7 @@ public class ConvertLabelMapToRGB8 implements FramePlugin
         RGB8 bgColor = RGB8.fromColor(image.getDisplaySettings().getBackgroundColor());
         
         // Create the AWT image
-        RGB8Array rgb = RGB8Array.create(array.size());
+        RGB8Array rgb = RGB8Array.create(array.shape());
         
         for (int[] pos : rgb.positions())
         {

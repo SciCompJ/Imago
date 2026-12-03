@@ -44,7 +44,7 @@ public class ImageFillBox  implements FramePlugin
 		// retrieve image dimensions
         int sizeX = array.size(0);
         int sizeY = array.size(1);
-        boolean is3d = array.dimensionality() == 3;
+        boolean is3d = array.ndims() == 3;
         int sizeZ = is3d ? array.size(2) : 1;
         
         // setup a dialog to choose box extent

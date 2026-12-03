@@ -80,7 +80,7 @@ public class DisplayCurrentValueTool extends ImageTool
         String posString = "";
         
         // create the position array
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         int[] pos = new int[nd];
         
         // populate the position array depending on array dimensionality

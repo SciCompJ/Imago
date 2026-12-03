@@ -601,7 +601,7 @@ public class Crop3D extends AlgoStub implements AlgoListener
             throw new RuntimeException("Requires an image containing UInt8 data array");
         }
         UInt8Array array = (UInt8Array) image.getData();
-        if (array.dimensionality() != 3)
+        if (array.ndims() != 3)
         {
             throw new RuntimeException("Requires an image containing 3D Array");
         }

@@ -96,7 +96,7 @@ public class ImageAndValueRelationalOperator implements FramePlugin
         @SuppressWarnings({ "unchecked", "rawtypes" })
         ScalarArray scalarArray = ScalarArray.wrap((Array<Scalar>) array);
 
-        BinaryArray res = BinaryArray.create(array.size());
+        BinaryArray res = BinaryArray.create(array.shape());
 
         // compute result
         long t0 = System.nanoTime();

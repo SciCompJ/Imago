@@ -53,7 +53,7 @@ public class LabelImageConvexHulls implements FramePlugin
         }
         
         Array<?> array = image.getData();
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         
         if (nd == 2)
         {
@@ -101,7 +101,7 @@ public class LabelImageConvexHulls implements FramePlugin
         }
         
         Array<?> array = image.getData();
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         
         return nd == 2;
     }

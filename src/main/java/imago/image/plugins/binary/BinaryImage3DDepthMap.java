@@ -46,7 +46,7 @@ public class BinaryImage3DDepthMap implements FramePlugin
 		}
 
         // also check dimensionality
-		int nd = array.dimensionality();
+		int nd = array.ndims();
 		if (nd != 3)
 		{
 			frame.showErrorDialog("Can process only 3D images", "Dimensionality Error");

@@ -46,7 +46,7 @@ public class ImageFindNonZeroPixels implements FramePlugin
         Image image = handle.getImage();
         Array<?> array = image.getData();
 
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd != 2)
         {
             System.out.println("limited to 2D arrays");

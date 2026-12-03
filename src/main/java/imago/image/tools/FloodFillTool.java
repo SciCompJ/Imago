@@ -81,12 +81,12 @@ public class FloodFillTool extends ImageTool
         Preferences prefs = Preferences.userNodeForPackage(getClass());
         double value = prefs.getDouble("BrushValue", 255);
         
-        if (array.dimensionality() == 2)
+        if (array.ndims() == 2)
         {
             ScalarArray2D<?> array2d = ScalarArray2D.wrap((ScalarArray<?>) array);
             FloodFill.floodFill(array2d, xi, yi, value, 4);
         }
-        else if (array.dimensionality() == 3)
+        else if (array.ndims() == 3)
         {
             ScalarArray3D<?> array3d = ScalarArray3D.wrap((ScalarArray<?>) array);
             int zi = viewer.getSlicingPosition(2);

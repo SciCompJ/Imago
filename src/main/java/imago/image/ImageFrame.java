@@ -381,7 +381,7 @@ public class ImageFrame extends ImagoFrame implements AlgoListener
                         // channel, and return a vector image with same class
                         // and same number of channels as the source image
                         VectorArray array2 = VectorArray.wrap((Array<? extends Vector>) array);
-                        VectorArray tmp = array2.newInstance(array2.size());
+                        VectorArray tmp = array2.newInstance(array2.shape());
                         for (int c = 0; c < array2.channelCount(); c++)
                         {
                             tmp.setChannel(c, sao.processScalar(array2.channel(c)));

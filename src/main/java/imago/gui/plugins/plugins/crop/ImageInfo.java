@@ -46,7 +46,7 @@ public class ImageInfo
         this.name = image.getName();
         this.filePath = image.getFilePath();
         Array<?> array = image.getData();
-        this.nDims = array.dimensionality();
-        this.size = array.size();
+        this.nDims = array.ndims();
+        this.size = array.shape();
     }
 }

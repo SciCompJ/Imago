@@ -35,7 +35,7 @@ public interface ImagePairComposite
      */
     public static boolean containsPosition(Array<?> array, int[] pos)
     {
-        int[] dims = array.size();
+        int[] dims = array.shape();
         for (int d = 0; d < dims.length; d++)
         {
             if (pos[d] < 0 || pos[d] >= dims[d]) return false;

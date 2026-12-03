@@ -47,7 +47,7 @@ public class Image3DOrthoslicesMontage implements FramePlugin
 		ImageHandle doc = ((ImageFrame) frame).getImageHandle();
 		Image image	= doc.getImage();
 		Array<?> array = image.getData();
-		int nd = array.dimensionality();
+		int nd = array.ndims();
 		
 		// open dialog to choose options
 		GenericDialog gd = new GenericDialog(frame, "Create orthoslice Image");

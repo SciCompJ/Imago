@@ -93,7 +93,7 @@ public class ConvertImageToRGB8 implements ImageFramePlugin
     private RGB8Array convertBinaryArray(BinaryArray array, RGB8 bgColor, RGB8 fgColor)
     {
         // allocate result array
-        RGB8Array res = RGB8Array.create(array.size());
+        RGB8Array res = RGB8Array.create(array.shape());
         
         // iterate over positions
         for (int[] pos : res.positions())
@@ -127,7 +127,7 @@ public class ConvertImageToRGB8 implements ImageFramePlugin
         RGB8[] colors = createRGB8Array(colorMap);
         
         // allocate result array
-        RGB8Array res = RGB8Array.create(array.size());
+        RGB8Array res = RGB8Array.create(array.shape());
         
         // iterate over positions
         for (int[] pos : res.positions())

@@ -49,7 +49,7 @@ public class ImageAxisGradientFilter implements FramePlugin
 
         if (!array.elementInstanceOf(Scalar.class)) return;
         
-        int nd = array.dimensionality();
+        int nd = array.ndims();
 
         // create a dialog for the user to choose options
         GenericDialog gd = new GenericDialog(frame, "Gradient Filter");
@@ -83,7 +83,7 @@ public class ImageAxisGradientFilter implements FramePlugin
         
         @SuppressWarnings({ "unchecked", "rawtypes" })
         ScalarArray<?> res = ScalarArray.wrap((Array<Scalar>) array);
-        for(int d = 0; d < array.dimensionality(); d++)
+        for(int d = 0; d < array.ndims(); d++)
         {
             String msg = String.format("Process axis %d/%d", (d + 1), nd);
             imageFrame.algoStatusChanged(new AlgoEvent(this, msg));

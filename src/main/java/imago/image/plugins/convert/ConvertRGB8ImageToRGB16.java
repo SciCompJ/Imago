@@ -65,7 +65,7 @@ public class ConvertRGB8ImageToRGB16 implements FramePlugin
         double k = gd.getNextNumber();
 
         int[] samples = new int[3];
-		RGB16Array result = RGB16Array.create(array.size());
+		RGB16Array result = RGB16Array.create(array.shape());
 		for (int[] pos : result.positions())
 		{
 		    ((RGB8Array) array).getSamples(pos, samples);

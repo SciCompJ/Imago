@@ -49,7 +49,7 @@ public class ImageSubsample implements FramePlugin
 		
         int step = (int) gd.getNextNumber();
         int shift = (int) gd.getNextNumber();
-		int nd = array.dimensionality();
+		int nd = array.ndims();
         int[] steps = repeatValue(step, nd);
         int[] origins = repeatValue(shift, nd);
 		        

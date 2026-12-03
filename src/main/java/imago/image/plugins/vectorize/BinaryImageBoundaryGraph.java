@@ -46,7 +46,7 @@ public class BinaryImageBoundaryGraph implements FramePlugin
 			return;
 		}
 
-		int nd = array.dimensionality();
+		int nd = array.ndims();
 		if (nd != 2)
 		{
 			frame.showErrorDialog("Can process only 2D", "Dimensionality Error");

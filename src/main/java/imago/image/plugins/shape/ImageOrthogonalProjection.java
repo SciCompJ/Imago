@@ -37,7 +37,7 @@ public class ImageOrthogonalProjection implements FramePlugin
             return;
         }
         
-        int nd = array.dimensionality();
+        int nd = array.ndims();
 
         GenericDialog gd = new GenericDialog(frame, "Orthogonal Projection");
         gd.addNumericField("Dimension", 0, 0);

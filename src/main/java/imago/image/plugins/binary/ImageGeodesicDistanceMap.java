@@ -129,7 +129,7 @@ public class ImageGeodesicDistanceMap implements FramePlugin
 			frame.showErrorDialog("Both arrays must have same size", "Image Size Error");
 			return;
 		}
-		if (marker.dimensionality() != nd)
+		if (marker.ndims() != nd)
 		{
             frame.showErrorDialog("Chamfer mask dimensionality must match that of input images", "Dimensionality Error");
             return;

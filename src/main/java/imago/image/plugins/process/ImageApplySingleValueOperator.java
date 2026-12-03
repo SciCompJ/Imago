@@ -91,9 +91,9 @@ public class ImageApplySingleValueOperator implements FramePlugin
             // allocate output array
             result = switch (outputTypeIndex)
             {
-                case 0 -> array.newInstance(array.size());
-                case 1 -> Float32Array.create(array.size());
-                case 2 -> Float64Array.create(array.size());
+                case 0 -> array.newInstance(array.shape());
+                case 1 -> Float32Array.create(array.shape());
+                case 2 -> Float64Array.create(array.shape());
                 default -> throw new IllegalArgumentException("Unexpected value: " + outputTypeIndex);
             };
     		
@@ -108,9 +108,9 @@ public class ImageApplySingleValueOperator implements FramePlugin
             // allocate output array
             result = switch (outputTypeIndex)
             {
-                case 0 -> array.newInstance(array.size());
-                case 1 -> Float32VectorArray.create(array.size(), nChannels);
-                case 2 -> Float64VectorArray.create(array.size(), nChannels);
+                case 0 -> array.newInstance(array.shape());
+                case 1 -> Float32VectorArray.create(array.shape(), nChannels);
+                case 2 -> Float64VectorArray.create(array.shape(), nChannels);
                 default -> throw new IllegalArgumentException("Unexpected value: " + outputTypeIndex);
             };
             

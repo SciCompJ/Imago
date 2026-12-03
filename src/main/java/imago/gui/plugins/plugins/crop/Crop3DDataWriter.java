@@ -108,7 +108,7 @@ public class Crop3DDataWriter
         jsonWriter.name("type").value("Image3D");
         jsonWriter.name("name").value(image.getName());
         jsonWriter.name("filePath").value(image.getFilePath());
-        int[] dims = image.getData().size();
+        int[] dims = image.getData().shape();
         jsonWriter.name("nDims").value(dims.length);
         jsonWriter.name("size");
         writeIntArray(dims);

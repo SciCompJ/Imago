@@ -44,7 +44,7 @@ public class BoxFilter3x3FloatPlugin implements FramePlugin
 		}
 
 		// create result image with specified type
-		Float32Array output = Float32Array.create(array.size());
+		Float32Array output = Float32Array.create(array.shape());
 
 		// create operator
 		BoxFilter3x3 filter = new BoxFilter3x3();

@@ -68,7 +68,7 @@ public class BinaryImageConvexHull extends AlgoStub implements FramePlugin
             return;
         }
         
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         
         // Open a dialog to choose the iso-surface value
         GenericDialog dlg = new GenericDialog(frame, "Convex Hull");

@@ -30,7 +30,7 @@ public class MagentaGreenComposite implements ImagePairComposite
     
     public RGB8Array processScalars(ScalarArray<?> refArray, ScalarArray<?> otherArray)
     {
-        RGB8Array res = RGB8Array.create(refArray.size());
+        RGB8Array res = RGB8Array.create(refArray.shape());
         for (int[] pos : res.positions())
         {
             int v1 = (int) refArray.getValue(pos);

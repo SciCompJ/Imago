@@ -48,7 +48,7 @@ public class ImageManualThreshold implements FramePlugin
         
 		// Extract min/max values
 		ScalarArray<?> slice = array;
-		if (slice.dimensionality() > 2)
+		if (slice.ndims() > 2)
 		{
 	        int sliceIndex = imageFrame.getImageViewer().getSlicingPosition(2);
 	        slice = ScalarArray3D.wrapScalar3d(slice).slice(sliceIndex);

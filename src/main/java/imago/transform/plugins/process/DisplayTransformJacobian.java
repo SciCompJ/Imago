@@ -48,7 +48,7 @@ public class DisplayTransformJacobian extends AlgoStub implements TransformManag
         if (handle == null) return;
         
         Transform transfo = handle.getTransform();
-        int nd = transfo.dimensionality();
+        int nd = transfo.ndims();
         if (nd != 2 && nd != 3)
         {
             frame.showErrorDialog("Can only process transforms of dimension 2 and 3", 

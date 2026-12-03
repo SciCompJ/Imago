@@ -111,8 +111,8 @@ public class ImageFrameMenuBuilder extends FrameMenuBuilder
             return;
         
         Array<?> array = handle.getImage().getData();
-        this.hasImage2D = array.dimensionality() == 2;
-        this.hasImage3D = array.dimensionality() == 3;
+        this.hasImage2D = array.ndims() == 2;
+        this.hasImage3D = array.ndims() == 3;
         
         this.hasScalarImage = image.isScalarImage();
         this.hasLabelImage = image.isLabelImage();

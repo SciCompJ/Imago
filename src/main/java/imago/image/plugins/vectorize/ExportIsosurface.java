@@ -43,7 +43,7 @@ public class ExportIsosurface implements FramePlugin
             return;
         }
 
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd != 3)
         {
             frame.showErrorDialog("Requires a 3D image", "Dimensionality Error");

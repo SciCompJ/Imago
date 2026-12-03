@@ -75,11 +75,11 @@ public class ColorImageExtractChannel implements FramePlugin
         ScalarArray<?> channelArray = null;
         if (convertToUInt8)
         {
-            channelArray = UInt8Array.create(array.size());
+            channelArray = UInt8Array.create(array.shape());
         }
         else
         {
-            channelArray = Float64Array.create(array.size());
+            channelArray = Float64Array.create(array.shape());
         }
         
         // create iterators

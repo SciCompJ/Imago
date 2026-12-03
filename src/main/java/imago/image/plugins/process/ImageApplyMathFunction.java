@@ -70,9 +70,9 @@ public class ImageApplyMathFunction implements FramePlugin
         // create result array
         ScalarArray<?> resultArray = switch (typeName)
         {
-            case "Same" -> inputArray.newInstance(array.size());
-            case "Float32" -> Float32Array.create(array.size());
-            case "Float64" -> Float64Array.create(array.size());
+            case "Same" -> inputArray.newInstance(array.shape());
+            case "Float32" -> Float32Array.create(array.shape());
+            case "Float64" -> Float64Array.create(array.shape());
             default -> throw new RuntimeException("Unknown type name: " + typeName);
         };
 

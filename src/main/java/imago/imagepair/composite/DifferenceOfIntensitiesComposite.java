@@ -27,7 +27,7 @@ public class DifferenceOfIntensitiesComposite implements ImagePairComposite
 
     public UInt8Array processScalars(ScalarArray<?> refArray, ScalarArray<?> otherArray)
     {
-        UInt8Array res = UInt8Array.create(refArray.size());
+        UInt8Array res = UInt8Array.create(refArray.shape());
         for (int[] pos : res.positions())
         {
             double v1 = refArray.getValue(pos);

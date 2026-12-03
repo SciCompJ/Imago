@@ -71,7 +71,7 @@ public class VectorImageAngle implements FramePlugin
         }
         
         // allocate memory for result array
-        ScalarArray<?> angleArray = Float32Array.create(vectorArray.size());
+        ScalarArray<?> angleArray = Float32Array.create(vectorArray.shape());
         
         // iterate over elements
         for (int[] pos : angleArray.positions())

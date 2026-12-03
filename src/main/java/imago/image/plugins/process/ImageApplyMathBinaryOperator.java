@@ -93,10 +93,10 @@ public class ImageApplyMathBinaryOperator implements FramePlugin
         // create output array
         Array<?> result = switch (outputTypeIndex)
         {
-            case 0 -> array1.newInstance(array1.size());
-            case 1 -> array2.newInstance(array1.size());
-            case 2 -> Float32Array.create(array1.size());
-            case 3 -> Float64Array.create(array1.size());
+            case 0 -> array1.newInstance(array1.shape());
+            case 1 -> array2.newInstance(array1.shape());
+            case 2 -> Float32Array.create(array1.shape());
+            case 3 -> Float64Array.create(array1.shape());
             default -> throw new IllegalArgumentException("Unexpected value: " + outputTypeIndex);
         };
 

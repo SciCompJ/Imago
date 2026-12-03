@@ -64,8 +64,8 @@ public class ConvertVectorImageToScalar implements FramePlugin
         VectorArray<?,?> vectorArray = (VectorArray<?,?>) VectorArray.wrap((Array<Vector>) array);
 
         // dimensions of input array
-        int nd = array.dimensionality();
-        int[] dims = vectorArray.size();
+        int nd = array.ndims();
+        int[] dims = vectorArray.shape();
         int nChannels = vectorArray.channelCount();
 
         // create result array

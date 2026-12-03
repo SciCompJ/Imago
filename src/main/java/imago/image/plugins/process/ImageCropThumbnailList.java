@@ -51,7 +51,7 @@ public class ImageCropThumbnailList implements ImageFramePlugin
         ImageViewer viewer = iframe.getImageViewer();
         Image image = viewer.getImage();
         Array<?> array = image.getData();
-        if (array.dimensionality() != 2)
+        if (array.ndims() != 2)
         {
             throw new RuntimeException("Requires a 2D image");
         }

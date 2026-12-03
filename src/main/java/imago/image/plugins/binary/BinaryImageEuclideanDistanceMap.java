@@ -42,7 +42,7 @@ public class BinaryImageEuclideanDistanceMap implements FramePlugin
         }
 
         // also check dimensionality
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd != 2 && nd != 3)
         {
             frame.showErrorDialog("Can process only 2D and 3D images", "Dimensionality Error");

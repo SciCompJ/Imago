@@ -32,13 +32,13 @@ public class ImageReshape implements FramePlugin
         Image image = ((ImageFrame) frame).getImageHandle().getImage();
         Array<?> array = image.getData();
 
-        int nd = array.dimensionality();
+        int nd = array.ndims();
 
         // number of elements of initial array
-        long numel = MathUtils.prod(array.size());
+        long numel = MathUtils.prod(array.shape());
 
         // initialize results
-        int[] newDims = array.size();
+        int[] newDims = array.shape();
         boolean createView = false;
 
         while (true)

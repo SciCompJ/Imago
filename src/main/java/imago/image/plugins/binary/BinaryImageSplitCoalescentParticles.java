@@ -27,7 +27,7 @@ public class BinaryImageSplitCoalescentParticles implements FramePlugin
         Image image = doc.getImage();
         Array<?> array = image.getData();
 
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd != 2 && nd != 3)
         {
            frame.showErrorDialog("Implemented only for 2D and 3D images", "Dimensionality Error");

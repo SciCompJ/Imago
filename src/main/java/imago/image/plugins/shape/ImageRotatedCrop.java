@@ -182,7 +182,7 @@ public class ImageRotatedCrop implements FramePlugin
         Array<?> array = image.getData();
 
         // switch processing according to image dimensionality
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd == 2)
         {
             // use center of image as default position for box center

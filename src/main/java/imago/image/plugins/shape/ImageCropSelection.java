@@ -44,7 +44,7 @@ public class ImageCropSelection implements FramePlugin
         Array<?> array = image.getData();
         
         // check dimensionality
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd != 2)
         {
            throw new RuntimeException("Requires 2D array");

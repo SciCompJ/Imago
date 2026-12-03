@@ -62,7 +62,7 @@ public class LabelImageBoundingBoxes implements FramePlugin
         }
         
         Array<?> array = image.getData();
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         Calibration calib = image.getCalibration();
 
         if (nd == 2)

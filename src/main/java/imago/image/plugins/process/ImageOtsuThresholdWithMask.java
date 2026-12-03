@@ -102,7 +102,7 @@ public class ImageOtsuThresholdWithMask implements FramePlugin
 
         // compute result
         long t0 = System.nanoTime();
-        BinaryArray res = BinaryArray.create(array.size());
+        BinaryArray res = BinaryArray.create(array.shape());
         res.fillBooleans(pos -> mask.getBoolean(pos) ? array.getValue(pos) >= thresh : bgValue);
         long t1 = System.nanoTime();
 

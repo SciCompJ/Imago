@@ -54,7 +54,7 @@ public class CreateTransformedImageView extends AlgoStub implements FramePlugin
                     "Data Type error");
             return;
         }
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd != 2 && nd != 3)
         {
             frame.showErrorDialog("Can only process images of dimension 2 and 3", 

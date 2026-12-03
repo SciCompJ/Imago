@@ -39,7 +39,7 @@ public class ImageRotateAroundCenter implements FramePlugin
 		Image image	= doc.getImage();
 		Array<?> array = image.getData();
 
-		if (array.dimensionality() != 2)
+		if (array.ndims() != 2)
 		{
 		    ImagoGui.showErrorDialog(frame, "Requires an image with 2D array");
 		    return;
@@ -81,6 +81,6 @@ public class ImageRotateAroundCenter implements FramePlugin
         if (image == null)
             return false;
 
-        return image.getData().dimensionality() == 2;
+        return image.getData().ndims() == 2;
     }
 }

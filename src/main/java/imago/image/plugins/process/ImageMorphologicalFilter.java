@@ -231,7 +231,7 @@ public class ImageMorphologicalFilter implements FramePlugin
         Image image = imageFrame.getImageHandle().getImage();
         Array<?> array = image.getData();
 
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd != 2 && nd != 3)
         {
             System.err.println("Requires image of dimensionality equal to 2 or 3");

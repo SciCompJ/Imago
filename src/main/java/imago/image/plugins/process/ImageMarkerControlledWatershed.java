@@ -86,7 +86,7 @@ public class ImageMarkerControlledWatershed implements FramePlugin
         }
         
         Image resultImage;
-        if (marker.dimensionality() == 2)
+        if (marker.ndims() == 2)
         {
             // convert data to 2D
             Connectivity2D conn = Connectivity2D.C4;
@@ -111,7 +111,7 @@ public class ImageMarkerControlledWatershed implements FramePlugin
             resultImage = new Image(labelMap2d, ImageType.LABEL);
             resultImage.setName(markerImage.getName() + "-ws");
         }
-        else if (marker.dimensionality() == 3)
+        else if (marker.ndims() == 3)
         {
             // convert data to 2D
             Connectivity3D conn = Connectivity3D.C6;

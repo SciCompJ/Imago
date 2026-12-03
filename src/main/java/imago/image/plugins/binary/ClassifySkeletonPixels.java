@@ -44,7 +44,7 @@ public class ClassifySkeletonPixels implements FramePlugin
         }
 
         // check image dimensionality
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd != 2)
         {
             frame.showErrorDialog("Can only process 2D images", "Dimensionality Error");

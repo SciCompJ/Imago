@@ -56,7 +56,7 @@ public class ImageWatershed implements FramePlugin
 		{
 			throw new IllegalArgumentException("Requires a scalar array");
 		}
-		int nd = array.dimensionality();
+		int nd = array.ndims();
 		
         // String lists for dialog widgets
         String[] connectivityNames = switch (nd)

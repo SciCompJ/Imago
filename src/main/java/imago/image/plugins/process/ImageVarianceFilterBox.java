@@ -33,7 +33,7 @@ public class ImageVarianceFilterBox implements FramePlugin
 		Image image	= doc.getImage();
 		Array<?> array = image.getData();
 
-		int nd = array.dimensionality();
+		int nd = array.ndims();
 		
 		
 		GenericDialog gd = new GenericDialog(frame, "Variance Filter");

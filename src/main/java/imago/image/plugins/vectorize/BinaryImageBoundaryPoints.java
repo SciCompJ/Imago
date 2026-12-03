@@ -80,7 +80,7 @@ public class BinaryImageBoundaryPoints implements FramePlugin
         BinaryImageBoundaryFacetMidPoints algo = new BinaryImageBoundaryFacetMidPoints();
         
         // switch depending on image dimensionality
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd == 2) 
         {
             BinaryArray2D array2d = BinaryArray2D.wrap(BinaryArray.wrap(array));

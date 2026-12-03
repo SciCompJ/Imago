@@ -57,13 +57,13 @@ public class LabelImageAdjacencies implements FramePlugin
         }
         
         Array<?> array = image.getData();
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         Calibration calib = image.getCalibration();
         
         if (nd == 2)
         {
             // check input data type
-            if (!(array instanceof IntArray && array.dimensionality() == 2))
+            if (!(array instanceof IntArray && array.ndims() == 2))
             {
                 System.out.println("Requires a planar array of int");
                 return;

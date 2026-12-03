@@ -244,7 +244,7 @@ public class Surface3D extends AlgoStub implements AlgoListener
         // get current image data
         Image image = this.imageHandle.getImage();
         Array<?> array = image.getData();
-        if (array.dimensionality() != 3)
+        if (array.ndims() != 3)
         {
             throw new RuntimeException("Requires an image containing 3D Array");
         }

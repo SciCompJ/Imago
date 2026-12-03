@@ -96,7 +96,7 @@ public class ImageImposeExtrema implements FramePlugin
         Array<?> res;
        
         // switch processing depending on dimension
-        int ndims = array.dimensionality();
+        int ndims = array.ndims();
         if (ndims == 2)
         {
             // convert to 2D data

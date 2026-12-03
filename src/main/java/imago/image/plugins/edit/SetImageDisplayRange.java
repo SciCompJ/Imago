@@ -61,7 +61,7 @@ public class SetImageDisplayRange implements FramePlugin
 
         // Compute min and max values within the array
         // or within current slice in the case of 3D array
-        if (array.dimensionality() > 2)
+        if (array.ndims() > 2)
         {
             int sliceIndex = ((ImageFrame) frame).getImageViewer().getSlicingPosition(2);
             array = Array3D.wrap(array).slice(sliceIndex);

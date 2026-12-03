@@ -48,7 +48,7 @@ public class BinaryImageSizeOpening implements FramePlugin
         }
 
         // check image dimensionality
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd != 2 && nd != 3)
         {
             frame.showErrorDialog("Can process only 2D and 3D images", "Dimensionality Error");

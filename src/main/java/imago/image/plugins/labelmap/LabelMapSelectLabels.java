@@ -29,7 +29,7 @@ public class LabelMapSelectLabels implements FramePlugin
             labelSet.add(labels[i]);
         }
         
-        IntArray<?> res = array.newInstance(array.size());
+        IntArray<?> res = array.newInstance(array.shape());
         for (int[] pos : array.positions())
         {
             int label = array.getInt(pos);

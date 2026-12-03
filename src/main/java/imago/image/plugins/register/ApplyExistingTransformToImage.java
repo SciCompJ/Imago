@@ -52,7 +52,7 @@ public class ApplyExistingTransformToImage extends AlgoStub implements FramePlug
                     "Data Type error");
             return;
         }
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd != 2 && nd != 3)
         {
             frame.showErrorDialog("Can only process images of dimension 2 and 3", 
@@ -73,7 +73,7 @@ public class ApplyExistingTransformToImage extends AlgoStub implements FramePlug
         // create a dialog for the user to choose options
         GenericDialog gd = new GenericDialog(frame, "Apply Transform");
         gd.addChoice("Transform", names, names[0]);
-        gd.addIntegerFields("Result Size", array.size());
+        gd.addIntegerFields("Result Size", array.shape());
         gd.addNumericFields("Spacing", fillArray(new double[nd], 1.0), 2);
         gd.addNumericFields("Origin", fillArray(new double[nd], 0.0), 2);
         gd.addEnumChoice("Output Type", ScalarOutputTypes.class, ScalarOutputTypes.SAME_AS_INPUT);

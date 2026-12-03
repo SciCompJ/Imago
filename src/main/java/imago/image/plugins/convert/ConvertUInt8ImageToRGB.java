@@ -51,7 +51,7 @@ public class ConvertUInt8ImageToRGB implements FramePlugin
         
         ColorMap colorMap = image.getDisplaySettings().getColorMap();
 
-        RGB8Array rgb = RGB8Array.create(array.size());
+        RGB8Array rgb = RGB8Array.create(array.shape());
         for (int[] pos : rgb.positions())
         {
             int index = uint8Array.getInt(pos);

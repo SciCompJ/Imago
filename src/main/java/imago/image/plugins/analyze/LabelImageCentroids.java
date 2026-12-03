@@ -99,7 +99,7 @@ public class LabelImageCentroids implements FramePlugin
         boolean addToShapeManager = dlg.getNextBoolean();
 
         Geometry geometry;
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd == 2)
         {
             // Extract centroid of each region

@@ -78,7 +78,7 @@ public class VectorImageToTable implements FramePlugin
 
         // input image dimensions
         int nRows = (int) nElems;
-        int nDims = array.dimensionality();
+        int nDims = array.ndims();
         
         Calibration calib = image.getCalibration();
         

@@ -44,7 +44,7 @@ public class ImageGaussianFilter implements FramePlugin
         Image image = imageFrame.getImageHandle().getImage();
         Array<?> array = image.getData();
 
-        int nd = array.dimensionality();
+        int nd = array.ndims();
 
         // create a dialog for the user to choose options
         GenericDialog gd = new GenericDialog(frame, "Box Filter");

@@ -98,13 +98,13 @@ public class BinaryImageMorphologicalReconstruction implements FramePlugin
         BinaryArray result;
         
         long t0 = System.nanoTime();
-        if (marker.dimensionality() == 2 && mask.dimensionality() == 2)
+        if (marker.ndims() == 2 && mask.ndims() == 2)
         {
             int conn = conn2dArray[connIndex];
             RunLengthBinaryReconstruction2D algo = new RunLengthBinaryReconstruction2D(conn);
             result = algo.processBinary2d(BinaryArray2D.wrap((BinaryArray) marker), BinaryArray2D.wrap((BinaryArray) mask));
         }
-        else if (marker.dimensionality() == 3 && mask.dimensionality() == 3)
+        else if (marker.ndims() == 3 && mask.ndims() == 3)
         {
             int conn = conn3dArray[connIndex];
             RunLengthBinaryReconstruction3D algo = new RunLengthBinaryReconstruction3D(conn);

@@ -59,7 +59,7 @@ public abstract class XYImageViewer extends ImageViewer
     
     private Array2D<?> getXYSlice(Array<?> array)
     {
-        return switch (array.dimensionality())
+        return switch (array.ndims())
         {
             case 2 -> Array2D.wrap(array);
             case 3 -> Array3D.wrap(array).slice(this.slicingPosition[2]);

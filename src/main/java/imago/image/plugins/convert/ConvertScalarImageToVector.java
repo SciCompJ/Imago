@@ -62,7 +62,7 @@ public class ConvertScalarImageToVector implements FramePlugin
         }
         
         Image result;
-        if (array.dimensionality() == 3)
+        if (array.ndims() == 3)
         {
             VectorArray<?, ?> vectArray = VectorArray2D.fromStack((ScalarArray3D<?>) array);
             result = new Image(vectArray, image);
@@ -70,8 +70,8 @@ public class ConvertScalarImageToVector implements FramePlugin
         else
         {
             // dimensions of input array
-            int nd = array.dimensionality();
-            int[] dims = array.size();
+            int nd = array.ndims();
+            int[] dims = array.shape();
             int nChannels = dims[nd - 1];
 
             // create result array

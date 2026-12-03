@@ -37,7 +37,7 @@ public class LabelMap3DIsosurfaces implements FramePlugin
             frame.showErrorDialog("Requires an array of scalar data as input", "Data Type Error");
             return;
         }
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd != 3)
         {
             frame.showErrorDialog("Requires a 3D image", "Dimensionality Error");

@@ -46,7 +46,7 @@ public class ImageRegionalExtrema implements FramePlugin
         Array<?> array = image.getData();
         if (!(array instanceof ScalarArray))
         { throw new IllegalArgumentException("Requires a scalar array"); }
-        int nd = array.dimensionality();
+        int nd = array.ndims();
 
         // String lists for dialog widgets
         String[] operationNames = new String[] { "Regional Minima", "Regional Maxima" };

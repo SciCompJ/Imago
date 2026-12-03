@@ -54,7 +54,7 @@ public class ImageSelectionToMask implements FramePlugin
 		Image image	= doc.getImage();
 		Array<?> array = image.getData();
 
-		if (array.dimensionality() != 2)
+		if (array.ndims() != 2)
 		{
 		    throw new RuntimeException("Requires an image containing 2D Array");
 		}
