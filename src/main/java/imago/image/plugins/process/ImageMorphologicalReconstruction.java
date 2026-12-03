@@ -74,7 +74,7 @@ public class ImageMorphologicalReconstruction implements FramePlugin
 		// extract arrays and check dimensions
 		Array<?> marker = markerImage.getData();
 		Array<?> mask = maskImage.getData();
-        if (!ArrayUtils.isSameSize(marker, mask))
+        if (!ArrayUtils.isSameShape(marker, mask))
         {
             ImagoGui.showErrorDialog(frame, "Both arrays should have same dimensions", "Dimension Error");
             return;

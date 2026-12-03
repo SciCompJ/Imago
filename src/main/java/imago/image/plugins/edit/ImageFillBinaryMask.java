@@ -100,7 +100,7 @@ public class ImageFillBinaryMask implements ImageFramePlugin
             ImagoGui.showErrorDialog(frame, "Mask image must be binary", "Image Type Error");
             return;
         }
-        if (!ArrayUtils.isSameSize(array, mask))
+        if (!ArrayUtils.isSameShape(array, mask))
         {
             ImagoGui.showErrorDialog(frame, "Both arrays should have same dimensions", "Image Size Error");
             return;

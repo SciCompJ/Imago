@@ -92,7 +92,7 @@ public class ImageBivariateHistogram implements FramePlugin
 		// extract arrays and check dimensions
 		Array<?> array1 = image1.getData();
 		Array<?> array2 = image2.getData();
-        if (!ArrayUtils.isSameSize(array1, array2))
+        if (!ArrayUtils.isSameShape(array1, array2))
         {
             ImagoGui.showErrorDialog(frame, "Both arrays should have same dimensions", "Dimension Error");
             return;

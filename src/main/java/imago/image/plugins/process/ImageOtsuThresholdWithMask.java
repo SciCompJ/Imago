@@ -91,7 +91,7 @@ public class ImageOtsuThresholdWithMask implements FramePlugin
         @SuppressWarnings({ "unchecked", "rawtypes" })
         ScalarArray array = ScalarArray.wrap((Array<Scalar>) inputImage.getData());
         BinaryArray mask = BinaryArray.wrap(maskImage.getData());
-        if (!ArrayUtils.isSameSize(array, mask))
+        if (!ArrayUtils.isSameShape(array, mask))
         {
             ImagoGui.showErrorDialog(frame, "Both arrays should have same dimensions", "Dimension Error");
             return;

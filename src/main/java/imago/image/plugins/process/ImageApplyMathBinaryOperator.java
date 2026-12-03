@@ -84,7 +84,7 @@ public class ImageApplyMathBinaryOperator implements FramePlugin
         Array<?> array2 = image2.getData();
 
         // check dimensions
-        if (!ArrayUtils.isSameSize(array1, array2))
+        if (!ArrayUtils.isSameShape(array1, array2))
         {
             ImagoGui.showErrorDialog(frame, "Both image arrays must have same dimensions");
             return;

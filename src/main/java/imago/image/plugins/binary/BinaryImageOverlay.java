@@ -69,12 +69,12 @@ public class BinaryImageOverlay implements FramePlugin
 		Array<?> binaryMask = maskImage.getData();
 		
 		// check validity of input images
-		if (!ArrayUtils.isSameDimensionality(baseArray, binaryMask))
+		if (!ArrayUtils.isSameDimension(baseArray, binaryMask))
 		{
 			frame.showErrorDialog("Both arrays must have same dimensionality", "Dimensionality Error");
 			return;
 		}
-		if (!ArrayUtils.isSameSize(baseArray, binaryMask))
+		if (!ArrayUtils.isSameShape(baseArray, binaryMask))
 		{
 			frame.showErrorDialog("Both arrays must have same size", "Image Size Error");
 			return;

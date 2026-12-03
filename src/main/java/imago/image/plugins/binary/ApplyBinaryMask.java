@@ -62,12 +62,12 @@ public class ApplyBinaryMask implements FramePlugin
         Array<?> mask = maskImage.getData();
 
         // check input validity
-        if (!ArrayUtils.isSameDimensionality(array, mask))
+        if (!ArrayUtils.isSameDimension(array, mask))
         {
             frame.showErrorDialog("Both images must have same dimensionality", "Dimensionality Error");
             return;
         }
-        if (!ArrayUtils.isSameSize(array, mask))
+        if (!ArrayUtils.isSameShape(array, mask))
         {
             frame.showErrorDialog("Both images must have same size", "Image Size Error");
             return;

@@ -118,13 +118,13 @@ public class ImageGeodesicDistanceMap implements FramePlugin
         BinaryArray maskArray = BinaryArray.wrap(maskImage.getData());
         
 		// check inputs dimensionality and size 
-		if (!ArrayUtils.isSameDimensionality(marker, maskArray))
+		if (!ArrayUtils.isSameDimension(marker, maskArray))
 		{
 			frame.showErrorDialog("Both arrays must have same dimensionality", "Dimensionality Error");
 			return;
 		}
 		
-		if (!ArrayUtils.isSameSize(marker, maskArray))
+		if (!ArrayUtils.isSameShape(marker, maskArray))
 		{
 			frame.showErrorDialog("Both arrays must have same size", "Image Size Error");
 			return;

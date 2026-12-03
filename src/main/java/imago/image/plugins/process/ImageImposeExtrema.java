@@ -86,7 +86,7 @@ public class ImageImposeExtrema implements FramePlugin
 		// extract arrays and check dimensions
 		Array<?> array = refImage.getData();
 		Array<?> marker = markerImage.getData();
-        if (!ArrayUtils.isSameSize(array, marker))
+        if (!ArrayUtils.isSameShape(array, marker))
         {
             ImagoGui.showErrorDialog(frame, "Both arrays should have same dimensions", "Image Size Error");
             return;

@@ -72,7 +72,7 @@ public class ImageMarkerControlledWatershed implements FramePlugin
         // extract arrays and check dimensions
         Array<?> relief = reliefImage.getData();
         Array<?> marker = markerImage.getData();
-        if (!ArrayUtils.isSameSize(marker, relief))
+        if (!ArrayUtils.isSameShape(marker, relief))
         {
             ImagoGui.showErrorDialog(frame, "Both arrays must have same dimensions", "Dimension Error");
             return;
