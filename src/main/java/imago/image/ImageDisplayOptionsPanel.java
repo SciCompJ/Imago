@@ -18,6 +18,7 @@ import javax.swing.JTextField;
 import javax.swing.event.ChangeListener;
 
 import imago.gui.panels.CollapsiblePanel;
+import imago.image.render.MultiChannelImageRGB8Renderer;
 import imago.image.render.VectorImageChannelRenderer;
 import imago.image.render.VectorImageMaxNormRenderer;
 import imago.image.render.VectorImageNormRenderer;
@@ -113,7 +114,7 @@ public class ImageDisplayOptionsPanel extends JPanel
 
     private JComboBox<String> createVectorImageDisplayTypeCombo()
     {
-        String[] choices = new String[] {"Single Channel", "Norm", "Max Norm"};
+        String[] choices = new String[] {"Single Channel", "Norm", "Max Norm", "Color Composite"};
         JComboBox<String> cb = new JComboBox<String>(choices);
         cb.addActionListener(evt -> {
             int index = cb.getSelectedIndex();
@@ -122,6 +123,7 @@ public class ImageDisplayOptionsPanel extends JPanel
                 case 0 -> new VectorImageChannelRenderer().setChannelIndex(currentChannelIndex);
                 case 1 -> new VectorImageNormRenderer();
                 case 2 -> new VectorImageMaxNormRenderer();
+                case 3 -> new MultiChannelImageRGB8Renderer();
                 default -> throw new RuntimeException("Out of Bound index: " + index);
             };
             channelIndexPanel.setEnabled(index == 0);

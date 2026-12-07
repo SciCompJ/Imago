@@ -1,9 +1,14 @@
 package imago.image.render;
 
+import java.awt.image.BufferedImage;
+import java.awt.image.IndexColorModel;
+
+import imago.image.ImageDataRenderer;
 import net.sci.array.Array;
 import net.sci.array.numeric.ScalarArray2D;
 import net.sci.array.numeric.Vector;
 import net.sci.array.numeric.VectorArray;
+import net.sci.image.DisplaySettings;
 
 public class VectorImageChannelRenderer extends IndexedColorMapImageRenderer
 {
@@ -29,11 +34,14 @@ public class VectorImageChannelRenderer extends IndexedColorMapImageRenderer
     }
     
     @Override
-    public VectorImageChannelRenderer duplicate()
+    public BufferedImage render(Array<?> array, DisplaySettings displaySettings)
     {
-        return new VectorImageChannelRenderer().setChannelIndex(this.channelIndex);
+        ScalarArray2D<?> array2d = computeRenderableArray(array);
+        double[] displayRange = displaySettings.getDisplayRange(channelIndex);
+        IndexColorModel colorModel = computeColorModel(displaySettings);
+        return ImageDataRenderer.renderScalarArray2D(array2d, displayRange, colorModel);
     }
-
+    
     @Override
     @SuppressWarnings("unchecked")
     public ScalarArray2D<?> computeRenderableArray(Array<?> array)
@@ -45,5 +53,11 @@ public class VectorImageChannelRenderer extends IndexedColorMapImageRenderer
         @SuppressWarnings({ "rawtypes" })
         VectorArray vectorArray = VectorArray.wrap((Array<? extends Vector>) array);
         return ScalarArray2D.wrapScalar2d(vectorArray.channel(channelIndex));
+    }
+    
+    @Override
+    public VectorImageChannelRenderer duplicate()
+    {
+        return new VectorImageChannelRenderer().setChannelIndex(this.channelIndex);
     }
 }

@@ -76,12 +76,6 @@ public abstract class ImageViewer implements ImageHandle.Listener
      */
     protected ImageDataRenderer renderer;
     
-    /**
-     * The index of the current channel, when the image data is a vector array,
-     * and when the viewer displays a single channel.
-     */
-    protected int currentChannelIndex = 0;
-
     
     // ===================================================================
     // Constructor
