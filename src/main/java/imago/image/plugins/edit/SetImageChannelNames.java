@@ -36,7 +36,7 @@ import imago.gui.ImagoGui;
 import imago.image.ImageFrame;
 import imago.image.ImageHandle;
 import net.sci.array.Array;
-import net.sci.array.numeric.VectorArray;
+import net.sci.array.numeric.Vector;
 import net.sci.axis.CategoricalAxis;
 import net.sci.image.Image;
 
@@ -46,6 +46,9 @@ import net.sci.image.Image;
  */
 public class SetImageChannelNames implements FramePlugin
 {
+    /**
+     * Empty default constructor.
+     */
     public SetImageChannelNames()
     {
     }
@@ -66,7 +69,7 @@ public class SetImageChannelNames implements FramePlugin
         {
             return;
         }
-        if (!(array instanceof VectorArray))
+        if (!array.elementInstanceOf(Vector.class))
         {
             ImagoGui.showErrorDialog(frame, "Requires an image containing a vector array", "Data Type Error");
             return;
@@ -230,7 +233,7 @@ public class SetImageChannelNames implements FramePlugin
                         null,
                         null,
                         name);
-            if (name == null || name.isBlank()) return;
+            if (newName == null || newName.isBlank()) return;
             if (name.equals(newName)) return;
 
             channelListModel.set(index, newName);
