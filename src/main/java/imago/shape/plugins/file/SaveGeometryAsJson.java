@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 
 import imago.app.shape.io.JsonGeometryWriter;
+import imago.gui.FileFilters;
 import imago.gui.ImagoFrame;
 import imago.shape.GeometryHandle;
 import imago.shape.ShapeManager;
@@ -27,7 +28,7 @@ public class SaveGeometryAsJson implements ShapeManagerPlugin
         // open a dialog to read a .json file
         String defaultFileName = "data.geom";
         File file = frame.getGui().chooseFileToSave(frame, "Save to JSON file", defaultFileName,
-                ShapeManager.geomFileFilter, ShapeManager.jsonFileFilter);
+                ShapeManager.geomFileFilter, FileFilters.JSON);
         if (file == null)
         {
             return;

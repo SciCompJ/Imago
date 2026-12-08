@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Path;
 
+import imago.gui.FileFilters;
 import imago.gui.FramePlugin;
 import imago.gui.GenericDialog;
 import imago.gui.ImagoFrame;
@@ -123,7 +124,7 @@ public class OpenTable implements FramePlugin
         }
 
         // opens a dialog to choose the file
-        File file = frame.getGui().chooseFileToOpen(frame, "Open Table");
+        File file = frame.getGui().chooseFileToOpen(frame, "Open Table", FileFilters.TEXT, FileFilters.CSV);
         if (file == null)
         {
             return;

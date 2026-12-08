@@ -10,6 +10,7 @@ import java.io.IOException;
 
 import imago.app.ImagoApp;
 import imago.app.shape.io.JsonGeometryReader;
+import imago.gui.FileFilters;
 import imago.gui.ImagoFrame;
 import imago.gui.ImagoGui;
 import imago.shape.GeometryHandle;
@@ -30,7 +31,7 @@ public class ImportRoiListFromJson implements ShapeManagerPlugin
         
         // open a dialog to read a .json file
         File file = gui.chooseFileToOpen(frame,
-                "Import Roi List", ShapeManager.roisFileFilter, ShapeManager.jsonFileFilter);
+                "Import Roi List", ShapeManager.roisFileFilter, FileFilters.JSON);
         if (file == null)
         {
             return;

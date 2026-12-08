@@ -10,6 +10,7 @@ import java.io.PrintWriter;
 import java.util.Collection;
 
 import imago.app.shape.io.JsonGeometryWriter;
+import imago.gui.FileFilters;
 import imago.gui.ImagoFrame;
 import imago.shape.GeometryHandle;
 import imago.shape.ShapeManager;
@@ -28,7 +29,7 @@ public class SaveRoiListAsJson implements ShapeManagerPlugin
         // open a dialog to read a .json file
         String defaultFileName = "data.rois";
         File file = frame.getGui().chooseFileToSave(frame, "Save Roi List", defaultFileName,
-                ShapeManager.roisFileFilter, ShapeManager.jsonFileFilter);
+                ShapeManager.roisFileFilter, FileFilters.JSON);
         if (file == null)
         {
             return;

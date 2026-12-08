@@ -27,9 +27,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
-import javax.swing.filechooser.FileFilter;
-import javax.swing.filechooser.FileNameExtensionFilter;
 
+import imago.gui.FileFilters;
 import imago.gui.FramePlugin;
 import imago.gui.ImagoFrame;
 import imago.gui.ImagoGui;
@@ -95,8 +94,6 @@ public class SetImageChannelNames implements FramePlugin
         JButton okButton;
         JButton cancelButton;
 
-        private static FileFilter textFileFilter = new FileNameExtensionFilter("Text files (*.txt)", "txt");
-        
         public CustomDialog(ImageFrame parentFrame)
         {
             this.parentFrame = parentFrame;
@@ -247,7 +244,7 @@ public class SetImageChannelNames implements FramePlugin
         {
             // open a dialog to choose a text file
             File file = parentFrame.getGui().chooseFileToOpen(parentFrame,
-                    "Read Channel Names", textFileFilter);
+                    "Read Channel Names", FileFilters.TEXT);
 
             // Check validity of the chosen file
             if (file == null) return;
@@ -293,7 +290,7 @@ public class SetImageChannelNames implements FramePlugin
         {
             // open a dialog to choose a text file
             File file = parentFrame.getGui().chooseFileToSave(parentFrame,
-                    "Write Channel Names", "channels.txt", textFileFilter);
+                    "Write Channel Names", "channels.txt", FileFilters.TEXT);
 
             // Check validity of the chosen file
             if (file == null) return;
