@@ -53,20 +53,32 @@ public class ConvertVectorImageToScalar implements FramePlugin
         {
             return;
         }
-        if (!(Vector.class.isAssignableFrom(array.elementClass())))
+        if (!array.elementInstanceOf(Vector.class))
         {
-            ImagoGui.showErrorDialog(frame, "Requires a Vector image", "Data Type Error");
+            ImagoGui.showErrorDialog(frame, "Requires an image containing vector elements, not "
+                    + array.elementClass().getName(), "Data Type Error");
             return;
         }
 
         // wrap into a vector array
         @SuppressWarnings({ "unchecked", "rawtypes" })
-        VectorArray<?,?> vectorArray = (VectorArray<?,?>) VectorArray.wrap((Array<Vector>) array);
+        Float64Array res = convertVectorArray(VectorArray.wrap((Array<Vector>) array));
+//      VectorArray<?,?> vectorArray = (VectorArray<?,?>) VectorArray.wrap((Array<Vector>) array);
 
+        // create the image corresponding to channels concatenation
+        Image resultImage = new Image(res);
+        resultImage.setName(image.getName() + "-scalar");
+
+        // add the image document to GUI
+        ImageFrame.create(resultImage, frame);
+    }
+    
+    private Float64Array convertVectorArray(VectorArray<?,?> array)
+    {
         // dimensions of input array
         int nd = array.ndims();
-        int[] dims = vectorArray.shape();
-        int nChannels = vectorArray.channelCount();
+        int[] dims = array.shape();
+        int nChannels = array.channelCount();
 
         // create result array
         int[] dims2 = new int[nd + 1];
@@ -76,10 +88,10 @@ public class ConvertVectorImageToScalar implements FramePlugin
 
         // iterate over positions of input array
         int[] pos2 = new int[nd + 1];
-        for (int[] pos : vectorArray.positions())
+        for (int[] pos : array.positions())
         {
             System.arraycopy(pos, 0, pos2, 0, nd);
-            double[] values = vectorArray.getValues(pos);
+            double[] values = array.getValues(pos);
 
             for (int c = 0; c < nChannels; c++)
             {
@@ -87,12 +99,7 @@ public class ConvertVectorImageToScalar implements FramePlugin
                 res.setValue(pos2, values[c]);
             }
         }
-
-        // create the image corresponding to channels concatenation
-        Image resultImage = new Image(res);
-        resultImage.setName(image.getName() + "-scalar");
-
-        // add the image document to GUI
-        ImageFrame.create(resultImage, frame);
+        
+        return res;
     }
 }
