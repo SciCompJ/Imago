@@ -16,14 +16,14 @@ Among the features:
 * Support for large variety of image data types: integer (8,16,32 bits), floating point, color. Partial support of vector and multi-channel images.
 * Interactive exploration of images (line profile, histogram...)
 * Basic editing of images (crop, type conversion, enhance contrast...)
-* Growing collection of image processing operators (linear or morphological filtering, segmentation, morphological reconstruction...)
+* Growing collection of image processing operators: linear filering (gaussian filter, gradient filter...) or morphological filtering (opengin, closing, top-hat, morphological reconstruction...), segmentation (auto-threshold, watershed...), binary / label image isosurface generation...
 * Computation of 2D/3D region features from segmented images (area, perimeter, equivalent ellipse...)
 * Native support of data tables (import, export)
 * Several operators allow to generate a "view" on the result, instead of allocating memory for the whole image
 * Possibility to include and develop user plugins
 * More to come...
 
-The Imago application is mostly based on the [CS4J library](https://github.com/SciCompJ/cs4j).
+The Imago application is largely based on the [CS4J library](https://github.com/SciCompJ/cs4j).
 
 ## Installation
 
@@ -42,6 +42,7 @@ open a terminal, and either 1) run the imago.bat script (Windows user) or run th
 Imago can be extended by installing user plugins.
 Several plugins are provided within the SciCompJ hub:
 
-* [hierarchical-watershed](https://github.com/SciCompJ/hierarchical-watershed) A plugin for performing hierarchical watershed segmentation (the result is a valuation of the watershed boundaries)
 * [homogenize-background](https://github.com/SciCompJ/homogenize-background) Make value of background more uniform by removing large-scale trends
+* [Mandelbrot](https://github.com/SciCompJ/mandelbrot-demo) Simple plugin demonstrating computation of Mandelbrot fractal using Imago library and CS4J array package.
+* [hierarchical-watershed](https://github.com/SciCompJ/hierarchical-watershed) A plugin for performing hierarchical watershed segmentation (the result is a valuation of the watershed boundaries)
 * [region-features](https://github.com/SciCompJ/region-features) Adaptation of the RegionFeatures ImageJ plugin for the Imago software
